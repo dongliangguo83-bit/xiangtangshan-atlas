@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>响堂山石窟 · 文物流散地图</title>
+<meta name="description" content="从河北邯郸响堂山出发，探索 10 个国家、34 家机构的造像与浮雕。在 137 条记录中按馆藏、原窟、题材查找文物与图像出处。">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101617">
+<meta property="og:title" content="响堂山石窟 · 文物流散地图">
+<meta property="og:description" content="从原窟到世界各地的收藏机构，追寻北齐造像与残件的去向。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dongliangguo83-bit.github.io/xiangtangshan-atlas/">
+<link rel="canonical" href="https://dongliangguo83-bit.github.io/xiangtangshan-atlas/">
+<link rel="stylesheet" href="style.css?v=2c9d81d0f3">
+<link rel="preload" as="image" href="images/world.webp">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="niche" viewBox="0 0 48 55">
+ <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.55">
+ <path d="M3 49V26Q3 13 16 7Q22 4 24 1Q26 4 32 7Q45 13 45 26V49ZM7 45V26Q7 15 18 10L24 6L30 10Q41 15 41 26V45M1 53H47"/>
+ <circle cx="24" cy="23.4" r="10.5"/><path d="M20 23Q20 18 24 18T28 23V25Q27 29 24 29T20 25ZM22 18Q24 14 26 18M19 22V25M29 22V25M10 45C10 41 15 40 16 34Q17 31 21 30L24 35L27 30Q32 31 32 34Q33 40 38 45ZM16 34Q19 40 25 41Q31 40 32 35M21 30Q21 37 29 40M14 42H34"/>
+ </g>
+</symbol>
+</svg>
+<header>
+ <a class="brand" href="#map" aria-label="响堂山石窟首页"><svg><use href="#niche"/></svg><div>响堂山石窟<small>XIANGTANGSHAN CAVES</small></div></a>
+ <nav><a href="#map">流散地图</a><a href="#collection">文物图录</a><a href="#caves">原窟寻踪</a><a href="#history">流散史</a></nav>
+ <div class="tools"><button id="search-btn" title="搜索馆藏" aria-label="搜索馆藏"><i data-icon="search"></i><span>搜索</span></button><b></b><button id="about" title="资料说明" aria-label="资料说明"><i data-icon="book"></i><span>资料说明</span></button></div>
+</header>
+<main id="map">
+ <section id="stage" aria-label="可缩放的世界馆藏分布图">
+  <div id="geo" tabindex="0" role="group" aria-label="方向键平移，按加号或减号缩放">
+   <div id="terrain"><img id="world" alt="以中国响堂山为中心的世界地形图" draggable="false"></div>
+   <svg id="lines" aria-hidden="true"></svg>
+   <div id="spots"></div>
+  </div>
+  <div class="mapheading"><h1>文物流散地图<span class="seal" aria-label="北齐">北<br>齊</span></h1><div id="stats"></div></div>
+  <div class="mapactions">
+   <label class="pick"><i data-icon="filter"></i><select id="maptype" aria-label="按类别、原窟或范围筛选地图"></select><i data-icon="down"></i></label>
+   <button id="toggle-lines" aria-label="显示原址连线" aria-pressed="true"><i data-icon="route"></i>连线<span></span></button>
+  </div>
+  <div id="legend"><span><b class="keyhome"></b>石窟原址</span><span><b class="keydot"></b>收藏地</span><span class="linekey"><b></b>原址至收藏地的大圆线</span></div>
+  <div class="zoom"><div><button data-map="+" aria-label="放大" title="放大"><i data-icon="plus"></i></button><button data-map="-" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button></div><button data-map="reset" aria-label="回到全图" title="回到全图"><i data-icon="focus"></i></button><button data-map="full" aria-label="展开地图" title="展开地图"><i data-icon="full"></i></button></div>
+  <div id="tooltip" hidden></div>
+  <aside id="drawer" aria-label="馆藏地点" hidden></aside>
+ </section>
+ <section class="featured wrap">
+  <div class="row"><h2>馆藏选览</h2><span class="rule"></span><div class="move"><button id="left" aria-label="上一组"><i data-icon="left"></i></button><button id="right" aria-label="下一组"><i data-icon="right"></i></button></div><button id="seeall" class="textlink">全部图录 <i data-icon="arrow"></i></button></div>
+  <div id="strip" class="grid"></div>
+ </section>
+ <section class="wrap directory">
+  <div class="row"><h2>收藏机构</h2><span class="rule"></span><button class="textlink" data-private>私人收藏 <i data-icon="arrow"></i></button></div>
+  <p id="countryText" class="desc"></p>
+  <div id="countries"></div><div id="institutions"></div>
+ </section>
+</main>
+<main id="collection" class="wrap inner" hidden>
+ <div class="row"><h1>文物图录</h1><button id="csv" class="textlink"><i data-icon="download"></i>导出目录</button></div>
+ <p class="desc"><span id="catalogIntro"></span></p>
+ <div class="filters">
+  <label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="检索目录" placeholder="搜索馆名、城市、藏号或关键词"></label>
+  <label class="pick"><select id="subject" aria-label="题材与造像身份"></select><i data-icon="down"></i></label>
+  <label class="pick"><select id="scope" aria-label="收藏范围"></select><i data-icon="down"></i></label>
+  <label class="pick"><select id="museum" aria-label="收藏机构"></select><i data-icon="down"></i></label>
+  <label class="pick"><select id="cave" aria-label="所属洞窟"></select><i data-icon="down"></i></label>
+ </div>
+ <div id="types"></div><div class="row cats"><span class="results-label" id="scopeLabel"></span><span id="count" aria-live="polite"></span><button id="clear">重置筛选</button></div>
+ <div class="grid" id="catalog"></div>
+</main>
+<main id="caves" class="wrap inner" hidden></main>
+<main id="history" hidden class="wrap inner article"></main>
+<footer class="wrap"><span>响堂山石窟　·　流散文物档案</span><a href="credits.html" target="_blank" rel="noopener">图片署名与许可</a><button id="footnote">资料与图片来源 <i data-icon="up"></i></button></footer>
+<dialog id="sheet" aria-label="档案详情"></dialog>
+<dialog id="lightbox" aria-label="照片放大查看"></dialog>
+<noscript>互动地图需要浏览器启用 JavaScript。</noscript>
+<script src="collection.js?v=2c9d81d0f3"></script>
+<script src="atlas.js?v=2c9d81d0f3"></script>
+</body>
+</html>
